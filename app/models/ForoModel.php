@@ -70,6 +70,15 @@ class ForoModel {
         return $nuevoId;
     }
 
+    // Actualiza el título y el contenido de un hilo.
+    public function actualizarPublicacion($id, $titulo, $contenido) {
+        $stmt = $this->db->prepare("UPDATE publicaciones SET titulo = ?, contenido = ? WHERE id_publicacion = ?");
+        $stmt->bind_param("ssi", $titulo, $contenido, $id);
+        $stmt->execute();
+        $stmt->close();
+        return true;
+    }
+
     // Borra el hilo; sus comentarios y todas las reacciones se borran solos (ON DELETE CASCADE).
     public function eliminarPublicacion($id) {
         $stmt = $this->db->prepare("DELETE FROM publicaciones WHERE id_publicacion = ?");
@@ -117,6 +126,15 @@ class ForoModel {
         $nuevoId = $stmt->insert_id;
         $stmt->close();
         return $nuevoId;
+    }
+
+    // Actualiza el texto de un comentario.
+    public function actualizarComentario($id, $contenido) {
+        $stmt = $this->db->prepare("UPDATE comentarios SET contenido = ? WHERE id_comentario = ?");
+        $stmt->bind_param("si", $contenido, $id);
+        $stmt->execute();
+        $stmt->close();
+        return true;
     }
 
     public function eliminarComentario($id) {
