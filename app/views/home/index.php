@@ -373,6 +373,18 @@ $titulosVista    = ['viewForo' => 'Foro', 'viewCuenta' => 'Mi cuenta', 'viewSobr
               <p>Desde el nodo ARG-26 custodiamos y mantenemos disponibles esos registros, y los ofrecemos a través de PARADOX, nuestro entorno corporativo interno.</p>
             </div>
             <div class="panel">
+              <h2>Nuestro equipo</h2>
+              <p>Somos un equipo de cinco integrantes. Cada uno aportó sus conocimientos para desarrollar la plataforma y lograr que sus distintas partes funcionen de manera integrada.</p>
+              <table class="datos">
+                <tr><th>Integrante</th><th>Rol</th><th>¿Qué hizo?</th></tr>
+                <tr><td>Luis Herrera</td><td>Backend</td><td>Trabajó en la lógica interna del sistema, desarrollando la funcionalidad que conecta las acciones de los usuarios con los procesos de la aplicación.</td></tr>
+                <tr><td>Jose Villaroel</td><td>Backend</td><td>Colaboró en el desarrollo de las funciones del servidor y en el procesamiento de la información para que las herramientas del sitio respondan correctamente.</td></tr>
+                <tr><td>Andrick Martinez</td><td>Frontend</td><td>Se encargó de la parte visual e interactiva de la plataforma, trabajando en los elementos de la interfaz con los que interactúan los usuarios.</td></tr>
+                <tr><td>Santino Soria</td><td>Frontend</td><td>Participó en la construcción y organización de las pantallas, cuidando la presentación del contenido y la experiencia de navegación.</td></tr>
+                <tr><td>Thiago Diaz</td><td>Base de datos y conexión con la web</td><td>Trabajó en la organización y almacenamiento de los datos, además de la conexión entre la base de datos y la aplicación web.</td></tr>
+              </table>
+            </div>
+            <div class="panel">
               <h2>Nuestros objetivos</h2>
               <ul>
                 <li>Preservar los registros archivados de la empresa de forma íntegra y trazable.</li>
