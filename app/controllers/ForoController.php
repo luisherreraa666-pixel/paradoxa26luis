@@ -110,6 +110,8 @@ class ForoController {
             'errorComentario' => $errorComentario,
             'textoComentario' => $textoComentario,
             'maxComentario'   => self::MAX_COMENTARIO,
+            'maxTitulo'       => self::MAX_TITULO,
+            'maxContenido'    => self::MAX_CONTENIDO,
         ]);
     }
 
