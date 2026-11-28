@@ -270,28 +270,16 @@ $titulosVista    = ['viewForo' => 'Foro', 'viewCuenta' => 'Mi cuenta', 'viewSobr
     .datos { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; margin-top: 6px; }
     .datos th, .datos td { border: 1px solid #b0aca2; padding: 6px 10px; text-align: left; vertical-align: top; }
     .datos th { background: #d4d0c8; width: 38%; font-weight: bold; }
-    /* Fichas del equipo: aspecto improvisado de escritorio viejo */
-    .equipo-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 7px 15px; margin: 18px 5px 8px 0; align-items: start; }
-    .integrante { min-width: 0; background: #d4d0c8; border: 2px outset #eee; box-shadow: 2px 3px 0 #777; }
-    .integrante:nth-child(1) { transform: rotate(-1deg); margin: 3px 8px 0 -3px; }
-    .integrante:nth-child(2) { transform: rotate(1.4deg); margin: 14px -5px 0 2px; }
-    .integrante:nth-child(3) { transform: rotate(.7deg); margin: -4px 13px 5px -7px; }
-    .integrante:nth-child(4) { transform: rotate(-1.6deg); margin: 8px -8px 0 5px; }
-    .integrante:nth-child(5) { grid-column: 1 / 3; width: 78%; transform: rotate(.5deg); margin: 0 0 4px 11%; }
-    .integrante-barra { display: flex; align-items: center; gap: 6px; padding: 4px 6px; color: #fff; background: linear-gradient(90deg, #000080, #4169a1); font-size: 12px; font-weight: bold; border-bottom: 1px solid #555; }
-    .integrante:nth-child(2) .integrante-barra { background: linear-gradient(90deg, #34517a, #6b83a2); }
-    .integrante:nth-child(3) .integrante-barra { background: #153b76; }
-    .integrante:nth-child(4) .integrante-barra { background: linear-gradient(90deg, #1b2860, #7b8ba5); }
-    .integrante-icono { width: 14px; height: 14px; display: inline-grid; place-items: center; color: #000080; background: #e5e5dc; border: 1px solid #333; font-size: 9px; }
-    .integrante-cuerpo { padding: 8px 9px 11px; }
-    .integrante-rol { display: inline-block; margin: 0 0 5px -2px; padding: 2px 5px; background: #e4e1d8; border: 1px dashed #777; color: #333; font-size: 10px; font-weight: bold; }
-    .integrante:nth-child(odd) .integrante-rol { background: #d7dce5; }
-    .integrante-cuerpo p { margin: 0; color: #222; font-size: 12px; line-height: 1.35; }
-    .integrante-pie { padding: 3px 6px; border-top: 1px dotted #777; color: #666; font-size: 9px; letter-spacing: .3px; }
-    @media (max-width: 600px) {
-      .equipo-grid { display: block; }
-      .integrante, .integrante:nth-child(n) { width: auto; margin: 9px 3px; transform: rotate(0deg); }
-    }
+    /* Fichas del equipo con estética de ventanas clásicas */
+    .equipo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+    .integrante { min-width: 0; background: #d4d0c8; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff; box-shadow: 1px 1px 0 #808080; }
+    .integrante-barra { display: flex; align-items: center; gap: 7px; padding: 5px 7px; color: #fff; background: linear-gradient(to right, #0a246a, #3a6ea5); font-size: 12px; font-weight: bold; }
+    .integrante-icono { width: 13px; height: 13px; display: inline-grid; place-items: center; color: #0a246a; background: #d8e7f6; border: 1px solid #0b2347; font-size: 9px; }
+    .integrante-cuerpo { padding: 10px; }
+    .integrante-rol { display: inline-block; margin-bottom: 7px; padding: 3px 6px; background: #efefef; border: 1px solid; border-color: #808080 #ffffff #ffffff #808080; color: #0a246a; font-size: 11px; font-weight: bold; }
+    .integrante-cuerpo p { margin: 0; color: #222; font-size: 12px; line-height: 1.5; }
+    .integrante-pie { padding: 4px 7px; border-top: 1px solid #fff; color: #555; font-size: 10px; }
+    @media (max-width: 600px) { .equipo-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body onload="init()">
