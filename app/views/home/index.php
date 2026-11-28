@@ -270,6 +270,16 @@ $titulosVista    = ['viewForo' => 'Foro', 'viewCuenta' => 'Mi cuenta', 'viewSobr
     .datos { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; margin-top: 6px; }
     .datos th, .datos td { border: 1px solid #b0aca2; padding: 6px 10px; text-align: left; vertical-align: top; }
     .datos th { background: #d4d0c8; width: 38%; font-weight: bold; }
+    /* Fichas del equipo con estética de ventanas clásicas */
+    .equipo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+    .integrante { min-width: 0; background: #d4d0c8; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff; box-shadow: 1px 1px 0 #808080; }
+    .integrante-barra { display: flex; align-items: center; gap: 7px; padding: 5px 7px; color: #fff; background: linear-gradient(to right, #0a246a, #3a6ea5); font-size: 12px; font-weight: bold; }
+    .integrante-icono { width: 13px; height: 13px; display: inline-grid; place-items: center; color: #0a246a; background: #d8e7f6; border: 1px solid #0b2347; font-size: 9px; }
+    .integrante-cuerpo { padding: 10px; }
+    .integrante-rol { display: inline-block; margin-bottom: 7px; padding: 3px 6px; background: #efefef; border: 1px solid; border-color: #808080 #ffffff #ffffff #808080; color: #0a246a; font-size: 11px; font-weight: bold; }
+    .integrante-cuerpo p { margin: 0; color: #222; font-size: 12px; line-height: 1.5; }
+    .integrante-pie { padding: 4px 7px; border-top: 1px solid #fff; color: #555; font-size: 10px; }
+    @media (max-width: 600px) { .equipo-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body onload="init()">
@@ -375,14 +385,33 @@ $titulosVista    = ['viewForo' => 'Foro', 'viewCuenta' => 'Mi cuenta', 'viewSobr
             <div class="panel">
               <h2>Nuestro equipo</h2>
               <p>Somos un equipo de cinco integrantes. Cada uno aportó sus conocimientos para desarrollar la plataforma y lograr que sus distintas partes funcionen de manera integrada.</p>
-              <table class="datos">
-                <tr><th>Integrante</th><th>Rol</th><th>¿Qué hizo?</th></tr>
-                <tr><td>Luis Herrera</td><td>Backend</td><td>Trabajó en la lógica interna del sistema, desarrollando la funcionalidad que conecta las acciones de los usuarios con los procesos de la aplicación.</td></tr>
-                <tr><td>Jose Villaroel</td><td>Backend</td><td>Colaboró en el desarrollo de las funciones del servidor y en el procesamiento de la información para que las herramientas del sitio respondan correctamente.</td></tr>
-                <tr><td>Andrick Martinez</td><td>Frontend</td><td>Se encargó de la parte visual e interactiva de la plataforma, trabajando en los elementos de la interfaz con los que interactúan los usuarios.</td></tr>
-                <tr><td>Santino Soria</td><td>Frontend</td><td>Participó en la construcción y organización de las pantallas, cuidando la presentación del contenido y la experiencia de navegación.</td></tr>
-                <tr><td>Thiago Diaz</td><td>Base de datos y conexión con la web</td><td>Trabajó en la organización y almacenamiento de los datos, además de la conexión entre la base de datos y la aplicación web.</td></tr>
-              </table>
+              <div class="equipo-grid">
+                <article class="integrante">
+                  <div class="integrante-barra"><span class="integrante-icono">L</span> Luis Herrera</div>
+                  <div class="integrante-cuerpo"><span class="integrante-rol">BACKEND</span><p>Desarrolló la lógica interna del sistema y las funciones que conectan las acciones de los usuarios con los procesos de la aplicación.</p></div>
+                  <div class="integrante-pie">PARADOX / EQUIPO DE DESARROLLO</div>
+                </article>
+                <article class="integrante">
+                  <div class="integrante-barra"><span class="integrante-icono">J</span> Jose Villaroel</div>
+                  <div class="integrante-cuerpo"><span class="integrante-rol">BACKEND</span><p>Colaboró con las funciones del servidor y el procesamiento de información para que las herramientas del sitio respondan correctamente.</p></div>
+                  <div class="integrante-pie">PARADOX / EQUIPO DE DESARROLLO</div>
+                </article>
+                <article class="integrante">
+                  <div class="integrante-barra"><span class="integrante-icono">A</span> Andrick Martinez</div>
+                  <div class="integrante-cuerpo"><span class="integrante-rol">FRONTEND</span><p>Trabajó en la parte visual e interactiva de la plataforma y en los elementos de la interfaz que utilizan los usuarios.</p></div>
+                  <div class="integrante-pie">PARADOX / EQUIPO DE DESARROLLO</div>
+                </article>
+                <article class="integrante">
+                  <div class="integrante-barra"><span class="integrante-icono">S</span> Santino Soria</div>
+                  <div class="integrante-cuerpo"><span class="integrante-rol">FRONTEND</span><p>Participó en la construcción y organización de las pantallas, cuidando la presentación del contenido y la navegación.</p></div>
+                  <div class="integrante-pie">PARADOX / EQUIPO DE DESARROLLO</div>
+                </article>
+                <article class="integrante">
+                  <div class="integrante-barra"><span class="integrante-icono">T</span> Thiago Diaz</div>
+                  <div class="integrante-cuerpo"><span class="integrante-rol">BASE DE DATOS Y CONEXIÓN WEB</span><p>Se ocupó de organizar y almacenar los datos, además de conectar la base de datos con la aplicación web.</p></div>
+                  <div class="integrante-pie">PARADOX / EQUIPO DE DESARROLLO</div>
+                </article>
+              </div>
             </div>
             <div class="panel">
               <h2>Nuestros objetivos</h2>
