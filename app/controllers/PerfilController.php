@@ -122,4 +122,25 @@ class PerfilController {
         flash('ok', 'Quitaste tu foto de perfil.');
         $this->volver();
     }
+    public function eliminarCuenta() {
+        $this->exigirPostYCsrf();
+
+        try {
+            $this->userModel->eliminar((int) $this->usuario['id']);
+        } catch (mysqli_sql_exception $e) {
+            error_log('[paradoxa26] Error al eliminar la cuenta: ' . $e->getMessage());
+            flash('error', 'No se pudo eliminar la cuenta. Probá de nuevo.');
+            $this->volver();
+        }
+
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $p = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+        }
+        session_destroy();
+        header('Location: ' . BASE_URL . '/app/views/auth/login.php');
+        exit;
+    }
+
 }
