@@ -14,6 +14,16 @@
   <div class="barra-mensaje">
     <?php $objetivo = 'publicacion'; $idObjetivo = $hilo['id_publicacion']; $item = $hilo; require __DIR__ . '/foro_reacciones.php'; ?>
     <?php if ($hilo['puede_eliminar']): ?>
+      <details>
+        <summary class="btn-mini" style="display:inline-block;cursor:pointer;">Editar hilo</summary>
+        <form method="POST" action="<?= BASE_URL ?>/index.php?c=Foro&amp;a=actualizarPublicacion" style="margin-top:8px;width:100%;">
+          <?= csrfCampo() ?>
+          <input type="hidden" name="id" value="<?= (int) $hilo['id_publicacion'] ?>">
+          <div class="field"><label for="editarTituloHilo">Título</label><input id="editarTituloHilo" type="text" name="titulo" value="<?= h($hilo['titulo']) ?>" required minlength="3" maxlength="<?= (int) $maxTitulo ?>"></div>
+          <div class="field"><label for="editarContenidoHilo">Mensaje</label><textarea id="editarContenidoHilo" name="contenido" rows="5" required maxlength="<?= (int) $maxContenido ?>"><?= h($hilo['contenido']) ?></textarea></div>
+          <button type="submit" class="primary">Guardar edición</button>
+        </form>
+      </details>
       <form method="POST" action="<?= BASE_URL ?>/index.php?c=Foro&amp;a=eliminarPublicacion"
             data-confirmar="¿Eliminar este hilo? Se borran también todos sus comentarios." data-confirmar-ok="Eliminar">
         <?= csrfCampo() ?>
@@ -36,6 +46,15 @@
       <div class="barra-mensaje">
         <?php $objetivo = 'comentario'; $idObjetivo = $c['id_comentario']; $item = $c; require __DIR__ . '/foro_reacciones.php'; ?>
         <?php if ($c['puede_eliminar']): ?>
+          <details>
+            <summary class="btn-mini" style="display:inline-block;cursor:pointer;">Editar comentario</summary>
+            <form method="POST" action="<?= BASE_URL ?>/index.php?c=Foro&amp;a=actualizarComentario" style="margin-top:8px;">
+              <?= csrfCampo() ?>
+              <input type="hidden" name="id" value="<?= (int) $c['id_comentario'] ?>">
+              <div class="field"><textarea name="contenido" rows="3" required maxlength="<?= (int) $maxComentario ?>"><?= h($c['contenido']) ?></textarea></div>
+              <button type="submit" class="primary">Guardar edición</button>
+            </form>
+          </details>
           <form method="POST" action="<?= BASE_URL ?>/index.php?c=Foro&amp;a=eliminarComentario"
                 data-confirmar="¿Eliminar este comentario?" data-confirmar-ok="Eliminar">
             <?= csrfCampo() ?>
