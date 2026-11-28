@@ -4,6 +4,7 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 require_once __DIR__ . '/../../vendor/autoload.php';
 
+require_once __DIR__ . '/../../config/auth.php';
 require_once __DIR__ . '/../models/UserModel.php';
 require_once __DIR__ . '/../helpers/ValidadorUsuario.php';
 
@@ -184,6 +185,11 @@ public function verificaremail() {
     }
 
     public function logout() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrfValido()) {
+            http_response_code(400);
+            exit('Solicitud inválida.');
+        }
+
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
             $p = session_get_cookie_params();
