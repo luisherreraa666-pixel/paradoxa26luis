@@ -200,6 +200,40 @@ class ForoController {
         $this->redirigir('c=Foro&a=ver&id=' . (int) $nuevoId);
     }
 
+    public function actualizarPublicacion() {
+        $this->exigirPost();
+        $this->exigirCsrf();
+
+        $id = (int) $this->texto($_POST, 'id');
+        $hilo = $this->foro->obtenerPublicacion($id);
+        if (!$hilo) {
+            flash('error', 'El hilo no existe o fue eliminado.');
+            $this->redirigir('c=Foro&a=index');
+        }
+        if ((int) $hilo['id_autor'] !== $this->miId() && !$this->esAdmin()) {
+            flash('error', 'Solo el autor o un administrador pueden editar este hilo.');
+            $this->redirigir('c=Foro&a=ver&id=' . $id);
+        }
+
+        $titulo = $this->texto($_POST, 'titulo');
+        $contenido = $this->texto($_POST, 'contenido');
+        if ($titulo === '' || mb_strlen($titulo) < 3 || mb_strlen($titulo) > self::MAX_TITULO || $contenido === '' || mb_strlen($contenido) > self::MAX_CONTENIDO) {
+            flash('error', 'Revisá el título y el contenido del hilo.');
+            $this->redirigir('c=Foro&a=ver&id=' . $id);
+        }
+
+        try {
+            $this->foro->actualizarPublicacion($id, $titulo, $contenido);
+        } catch (mysqli_sql_exception $e) {
+            error_log('[paradoxa26] Error al editar hilo: ' . $e->getMessage());
+            flash('error', 'No se pudo editar el hilo.');
+            $this->redirigir('c=Foro&a=ver&id=' . $id);
+        }
+
+        flash('ok', 'Hilo actualizado.');
+        $this->redirigir('c=Foro&a=ver&id=' . $id);
+    }
+
     public function eliminarPublicacion() {
         $this->exigirPost();
         $this->exigirCsrf();
@@ -260,6 +294,40 @@ class ForoController {
         }
 
         $this->redirigir('c=Foro&a=ver&id=' . $id, '#comentario-' . (int) $nuevoId);
+    }
+
+    public function actualizarComentario() {
+        $this->exigirPost();
+        $this->exigirCsrf();
+
+        $id = (int) $this->texto($_POST, 'id');
+        $comentario = $this->foro->obtenerComentario($id);
+        if (!$comentario) {
+            flash('error', 'El comentario no existe o fue eliminado.');
+            $this->redirigir('c=Foro&a=index');
+        }
+        $idHilo = (int) $comentario['id_publicacion'];
+        if ((int) $comentario['id_autor'] !== $this->miId() && !$this->esAdmin()) {
+            flash('error', 'Solo el autor o un administrador pueden editar este comentario.');
+            $this->redirigir('c=Foro&a=ver&id=' . $idHilo);
+        }
+
+        $contenido = $this->texto($_POST, 'contenido');
+        if ($contenido === '' || mb_strlen($contenido) > self::MAX_COMENTARIO) {
+            flash('error', 'El comentario no puede estar vacío y admite hasta ' . self::MAX_COMENTARIO . ' caracteres.');
+            $this->redirigir('c=Foro&a=ver&id=' . $idHilo . '#comentario-' . $id);
+        }
+
+        try {
+            $this->foro->actualizarComentario($id, $contenido);
+        } catch (mysqli_sql_exception $e) {
+            error_log('[paradoxa26] Error al editar comentario: ' . $e->getMessage());
+            flash('error', 'No se pudo editar el comentario.');
+            $this->redirigir('c=Foro&a=ver&id=' . $idHilo);
+        }
+
+        flash('ok', 'Comentario actualizado.');
+        $this->redirigir('c=Foro&a=ver&id=' . $idHilo . '#comentario-' . $id);
     }
 
     public function eliminarComentario() {
