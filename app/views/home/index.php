@@ -295,7 +295,10 @@ $titulosVista    = ['viewForo' => 'Foro', 'viewCuenta' => 'Mi cuenta', 'viewSobr
           <?php if ($esAdmin): ?>
           <button class="nav-item" type="button" onclick="location.href='<?= BASE_URL ?>/app/views/admin/index.php'">Panel de administración</button>
           <?php endif; ?>
-          <button class="nav-item" type="button" onclick="location.href='<?= BASE_URL ?>/index.php?c=Auth&amp;a=logout'">Cerrar sesión</button>
+          <form method="POST" action="<?= BASE_URL ?>/index.php?c=Auth&amp;a=logout" data-confirmar="¿Estás seguro de que querés cerrar la sesión?" data-confirmar-ok="Cerrar sesión">
+            <?= csrfCampo() ?>
+            <button class="nav-item" type="submit">Cerrar sesión</button>
+          </form>
         </nav>
         <main class="main-area">
           <section id="viewForo" class="view<?= $vistaInicial === 'viewForo' ? ' active' : '' ?>">
@@ -352,6 +355,14 @@ $titulosVista    = ['viewForo' => 'Foro', 'viewCuenta' => 'Mi cuenta', 'viewSobr
                 <div class="button-row">
                   <button type="submit" class="primary">Guardar cambios</button>
                 </div>
+              </form>
+            </div>
+            <div class="panel">
+              <h2>Eliminar cuenta</h2>
+              <p>Esta acción es permanente. Se eliminarán tu cuenta, tus publicaciones y los comentarios asociados.</p>
+              <form method="POST" action="<?= BASE_URL ?>/index.php?c=Perfil&amp;a=eliminarCuenta" data-confirmar="¿Estás seguro de que querés eliminar definitivamente tu cuenta? Esta acción no se puede deshacer." data-confirmar-ok="Eliminar cuenta">
+                <?= csrfCampo() ?>
+                <button type="submit" class="btn-mini">Eliminar cuenta</button>
               </form>
             </div>
           </section>
